@@ -13,7 +13,7 @@ Most recent hardware specs for the individual components may be found [here](htt
 
 It is not necessary to touch or even understand the vast majority of the code in the repository! As long as the hardware doesn't change, the drivers themselves do not need updating. Additionally, while drivers may have thousands of lines of code running in the background, they will provide the user with a human-readable public interface with which to interact with the hardware.
 
-Thus, user-defined programs are mostly written in `/flexsea-projects` with hardware interactions facilitated by drivers' public interface functions.
+Thus, user-defined programs are mostly written in `/flexsea-projects` with hardware interactions facilitated by drivers' interface functions.
 
 ## Startup procedures
 
