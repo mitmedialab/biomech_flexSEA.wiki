@@ -1,0 +1,1 @@
+After installing the STM32 ST-Link Utility, flash using [these instructions](https://www.evernote.com/shard/s316/sh/c238ee34-1c87-496c-a730-68eb8947f09f/b53ae2f231dceee1).
