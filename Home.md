@@ -5,7 +5,7 @@ This guide is provided to give the user an overview of how code flows when execu
 
 ## Hardware vs. Firmware
 
-flexSEA-Rigid is a combined system of flexSEA-Execute and flexSEA-Manage on a single board. All functionality of the board (RS-485, i2c, LEDs, etc.) has associated hardware which is visible on the PCB. The flexSEA repository contains the firmware instructions (drivers) which control the hardware while also holding a few additional user-defined programs.
+flexSEA-Rigid is a combined system of flexSEA-Execute and flexSEA-Manage on a single board. All functionality of the board (RS-485, i2c, LEDs, etc.) has associated hardware which is visible on the PCB. The flexSEA repository contains the firmware instructions (drivers) for the flexSEA-Manage portion while also holding a few additional user-defined programs.
 
 Most recent hardware specs for the individual components may be found [here](http://flexsea.media.mit.edu/hardware/). 
 
