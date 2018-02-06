@@ -5,7 +5,7 @@ flexSEA-Rigid is a combined system of flexSEA-Execute (aka Power) and flexSEA-Ma
 
 ## 1. Hardware vs. Firmware
 
-All functionality of the board (RS-485, i2c, LEDs, etc.) has associated hardware which is visible on the PCB. This flexSEA repository contains the firmware instructions (drivers) for the flexSEA-Manage portion while also holding a few additional user-defined programs. While we have the ability to reprogram flexSEA-Manage, flexSEA-Execute is handled completely by Dephy, Inc. For clarity, flexSEA-Rigid is simply Manage + Execute on one board.
+All functionality of the board (RS-485, i2c, LEDs, etc.) has associated hardware which is visible on the PCB. This flexSEA repository contains the firmware instructions (drivers) for the flexSEA-Manage portion while also holding a few additional user-defined programs. While we have the ability to reprogram flexSEA-Manage, flexSEA-Execute is handled completely by Dephy, Inc. For clarity, firmware which applies to flexSEA-Rigid should also be compatible with Manage + Execute.
 
 Most recent hardware specs for the individual components may be found in the /schematics folder on the **master** branch.
 Official, but outdated info can be found [here](http://flexsea.media.mit.edu/hardware/). 
