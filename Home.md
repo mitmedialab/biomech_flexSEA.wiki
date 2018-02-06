@@ -12,7 +12,7 @@ Official, but outdated info can be found [here](http://flexsea.media.mit.edu/har
 
 ### What does this mean for the user?
 
-It is not necessary to touch or even understand the vast majority of the code in the repository! As long as the hardware doesn't change, the drivers themselves do not need updating. Additionally, while drivers may have thousands of lines of code running in the background, they will provide the user with a human-readable public interface to interact with the hardware. For our applications, `flexsea-projects/ActPack` provides the interfaces required to communicate sensor and motor data. Additional functionality beyond ActPack requires coordination with Dephy, Inc.
+It is not necessary to touch or even understand the vast majority of the code in the repository! Additionally, while drivers may have thousands of lines of code running in the background, they will provide the user with a human-readable public interface to interact with the hardware. For our applications, `flexsea-projects/ActPack` provides the interfaces required to communicate sensor and motor data. Additional functionality beyond ActPack requires coordination with Dephy, Inc.
 
 Thus, user-defined programs are mostly written in `/flexsea-projects` and will probably #include ActPack headers.
 
