@@ -11,10 +11,32 @@ Most recent hardware specs for the individual components may be found [here](htt
 
 ### What does this mean for the user?
 
-It is not necessary to touch or even understand the vast majority of the code in the repository! As long as the hardware doesn't change, the drivers themselves do not need updating. Additionally, while drivers may have thousands of lines of code running in the background, they will provide the user with a human-readable public interface to interact with the hardware. For our applications, flexsea-projects/ActPack provides the interfaces required to communicate sensor and motor data. While we have the ability to reprogram flexSEA-Manage, flexSEA-Execute handled completely by Dephy, Inc. Additional functionality beyond ActPack requires coordination with them.
+It is not necessary to touch or even understand the vast majority of the code in the repository! As long as the hardware doesn't change, the drivers themselves do not need updating. Additionally, while drivers may have thousands of lines of code running in the background, they will provide the user with a human-readable public interface to interact with the hardware. For our applications, `flexsea-projects/ActPack` provides the interfaces required to communicate sensor and motor data. While we have the ability to reprogram flexSEA-Manage, flexSEA-Execute is handled completely by Dephy, Inc. Additional functionality beyond ActPack requires coordination with them.
 
 Thus, user-defined programs are mostly written in `/flexsea-projects` and will probably #include ActPack headers.
 
-## The main loop
+## The Main While Loop
 
-Once the repository is compiled into binary and flashed onto the flexSEA-Rigid board, the board will initiate the `/src/main.c` loop each time it powers on. 
+Once the repository is compiled into binary and [flashed](https://github.com/mitmedialab/biomech_flexSEA/wiki/Flashing-flexSEA-Manage) onto the flexSEA-Rigid board, the board will initiate at `/src/main.c` each time it powers on.
+
+### Important #includes in main.c
+##### /inc/main_fsm.h
+This header and corresponding .c file contain 10 functions (JF calls them finite state machines (FSMs)) that time share within the main while loop which runs every 100 us. Each FSM is run once every 10 periods for once per millisecond execution. mainFSM4() and mainFSM8() contain user-written functions which are meant to run once per millisecond.  Additionally, there is a mainFSM10kHz() function which runs once per 100 us. This function handles all data unpacking from various ports.
+
+##### /flexsea-projects/inc/user-mn.h
+This header specifies the active project and its required hardware components. Some projects may have subprojects which generally distinguish how one master will handle multiple slaves. To add your project, first #define it by assigning a unique number not taken by another project, then set it as the ACTIVE_PROJECT. Next, add an #if guard and specify which hardware components are required. Finally, user-mn.c also has init_user(), user_fsm_1(), and user_fsm_2() functions which need to be updated to include the new project. user-mc.c may also require additional #include statements from the appropriate /flexsea-projects user-defined folder.
+
+##### /inc/flexsea_board.h
+Specifies slave buses and number of slaves. The corresponding .c file sets board ID. If you're using multiple Manage boards which need to address each other, it will be necessary to change the ID for each in the .c before compiling and flashing. Ignore all BILATERAL_MASTER and BILATERAL_SLAVE flags. Those are leftover from Dephy's projects.
+
+##### /flexsea-system/inc/flexsea_system.h
+This is the glue of flexSEA. It specifies the entire communication and message passing framework between masters and slaves. If you'd like a more in-depth understanding of how it works, feel free to talk to me about it. The details are not important for most. The following diagram provided by JF shows how message passing works:
+
+![](https://imgur.com/EpBPxfn)
+
+##### /flexsea-system/inc/flexsea_global_structs.h
+The vast majority of data structures used by flexSEA are defined here. Project specific data structures may be added in their respective local folders, but structures shared by manage and execute can be found here. 
+
+
+
+
