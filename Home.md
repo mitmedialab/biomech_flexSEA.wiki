@@ -32,7 +32,7 @@ Specifies slave buses and number of slaves. The corresponding .c file sets board
 ##### /flexsea-system/inc/flexsea_system.h
 This is the glue of flexSEA. It specifies the entire communication and message passing framework between masters and slaves. If you'd like a more in-depth understanding of how it works, feel free to talk to me about it. The details are not important for most. The following diagram provided by JF shows how message passing works:
 
-![](https://imgur.com/EpBPxfn)
+!https://imgur.com/EpBPxfn!
 
 ##### /flexsea-system/inc/flexsea_global_structs.h
 The vast majority of data structures used by flexSEA are defined here. Project specific data structures may be added in their respective local folders, but structures shared by manage and execute can be found here. 
