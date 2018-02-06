@@ -33,7 +33,7 @@ This header specifies the active project and its required hardware components. S
 Specifies slave buses and number of slaves. The corresponding .c file sets board ID. If you're using multiple Manage boards which need to address each other, it will be necessary to change the ID for each in the .c before compiling and flashing. Ignore all BILATERAL_MASTER and BILATERAL_SLAVE flags. Those are leftover from Dephy's projects.
 
 ##### /flexsea-system/inc/flexsea_system.h
-This is the glue of flexSEA. It specifies the entire serial communication and message passing framework between masters and slaves, also known as the payload system. If you'd like a more in-depth understanding of how it works, feel free to talk to me about it. The details are not important for most. The following diagram provided by JF shows how message passing on a high level:
+This is the glue of flexSEA. It specifies the entire serial communication and message passing framework between masters and slaves, also known as the payload system. If you'd like a more in-depth understanding of how it works, feel free to talk to me about it. The details are not important for most. The following diagram provided by JF shows message passing on a high level:
 
 ![](https://imgur.com/EpBPxfn.png)
 
