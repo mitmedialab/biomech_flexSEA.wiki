@@ -2,4 +2,4 @@
 
 2. Open Eclipse and add the biomech_flexSEA repo. Attempt to compile. If there are any missing dependencies, check [here](https://www.evernote.com/shard/s316/sh/94bd1b4b-3c1e-4715-8cad-be7fff58519a/16fa42d165fb3876) for instructions. Linux users will have to install the gcc-arm-none-eabi tools before being able to compile.
 
-Clearer setup instructions will be written later. -Tony (2/2/18)
+Clearer setup instructions will be written later including Matt's notes. -Tony (2/2/18)
