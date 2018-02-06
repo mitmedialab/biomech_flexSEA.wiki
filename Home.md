@@ -17,7 +17,7 @@ Thus, user-defined programs are mostly written in `/flexsea-projects` and will p
 
 ## main.c
 
-Once the repository is compiled into binary and [flashed](https://github.com/mitmedialab/biomech_flexSEA/wiki/Flashing-flexSEA-Manage) onto the flexSEA-Rigid board, the board will initiate at `/src/main.c` each time it powers on.
+Once the repository is compiled into binary and [flashed](https://github.com/mitmedialab/biomech_flexSEA/wiki/Flashing-flexSEA-Manage) onto the flexSEA-Rigid board, the board will initiate at `/src/main.c` each time it powers on. After reading this entire section, you should have a good idea of how flexSEA-Manage operates.
 
 **Hint:** You can trace the origin of a function or define by CTRL-clicking it within Eclipse.
 
@@ -40,7 +40,7 @@ This is the glue of flexSEA. It specifies the entire serial communication and me
 The vast majority of data structures used by flexSEA are defined here. Project specific data structures may be added in their respective local folders, but structures shared by manage and execute can be found here.
 
 ### The main() function
-The `main()` function contains several initialization functions followed by an infinite while loop.
+The `main()` function contains several initialization functions followed by an infinite while loop which runs the FSMs [mentioned earlier](https://github.com/mitmedialab/biomech_flexSEA/wiki/Home/_edit#incmain_fsmh) in `/inc/main_fsm.h`.
 
 ##### init_flexsea_payload_ptr()
 Initializes a 2D array of function pointers corresponding to the system's serial communication functions which flexSEA indexes into by parsing rx packets collected during `mainFSM10kHz()`. Within, many payload initialization functions are called, including `init_flexsea_payload_ptr_user()` found in `/flexsea-projects/src/flexsea_cmd_user.c`. Any custom rx/tx commands used in your personal project will need to be included in the function pointer array via `init_flexsea_payload_ptr_user()`.
@@ -49,7 +49,13 @@ Initializes a 2D array of function pointers corresponding to the system's serial
 Starts various timers and hardware drivers specified earlier in `/flexsea-projects/inc/user-mn.h`. Note that RS-485 protocols are always initialized regardless of how the USE_RS485 flag is set.
 
 ##### initializeGlobalStructs()
+All encoder angles and velocities for each of the attached executes can be accessed at any time through global variables.
 
+##### flexsea_start_receiving_from_master()
+Opens SPI port to receive from the board's master. 
+
+##### init_user()
+Runs user project-specific initialization procedure specified earlier in `/flexsea-projects/inc/user-mn.h`.
 
 
 
