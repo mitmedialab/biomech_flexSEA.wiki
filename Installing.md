@@ -1,5 +1,28 @@
-1. Follow instructions [here](https://www.evernote.com/shard/s316/sh/c3ee9653-a7fe-4f2c-929a-bc3ec9da1ea4/dab70df06b6f25d2) to install the flexSEA-Manage toolchain onto your Windows-64 machine. If using Linux (recommended), just install the appropriate gnu-mcu-eclipse for your system.
+JF's original installation and build instructions can be found [here](https://www.evernote.com/shard/s316/sh/c3ee9653-a7fe-4f2c-929a-bc3ec9da1ea4/dab70df06b6f25d2) and [here](https://www.evernote.com/shard/s316/sh/94bd1b4b-3c1e-4715-8cad-be7fff58519a/16fa42d165fb3876).
 
-2. Open Eclipse and add the biomech_flexSEA repo. Attempt to compile. If there are any missing dependencies, check [here](https://www.evernote.com/shard/s316/sh/94bd1b4b-3c1e-4715-8cad-be7fff58519a/16fa42d165fb3876) for instructions. Linux users will have to install the gcc-arm-none-eabi tools before being able to compile.
+## Windows
+1. Download MCU C/C++ Eclipse: https://github.com/gnu-mcu-eclipse/org.eclipse.epp.packages/releases/
+> Select the appropriate 64-bit version for Windows
+> Shorten the path name when extracting Eclipse or else there will be an error
+2. Install Java JRE 64-bit: http://www.oracle.com/technetwork/java/javase/downloads/jre8-downloads-2133155.html
+3. Install git: https://git-scm.com/downloads
+> Optional: install sublime text for ease of editing: https://www.sublimetext.com/
+>> Optional: install Sourcetree for GUI-based git: https://www.sourcetreeapp.com/
+4. Clone desired repo and branch somewhere onto your pc. See README.md in **public** branch for instructions.
+5. Install ARM build tools: https://launchpad.net/gcc-arm-embedded/+download
+> "gcc-arm-none-eabi-5_4-2016q3-20160926-win32.exe" or more current 32-bit version
+>> Run the installer, and save the path for future reference (e.g. C:\Program Files (x86)\GNU Tools ARM Embedded\5.4 2016q3). Do **NOT** add path to environment variables.
+6. Confirm your installation by navigating to C:\Program Files (x86)\GNU Tools ARM Embedded\5.4 2016q3\bin, then run `$ arm-none-eabi-gcc.exe --version`
+7. Install Windows Build Tools: https://sourceforge.net/projects/gnuarmeclipse/files/Build%20Tools/
+> Select the 64-bit setup.exe
+8. Open Eclipse, select/create a workspace area, and File->Import->General->Existing projects into workspace
+9. Build as Debug mode
+> Build as Release when you no longer need to touch the code
 
-Clearer setup instructions will be written later including Matt's notes. -Tony (2/2/18)
+## GNU/Linux
+1. Download MCU C/C++ Eclipse: https://github.com/gnu-mcu-eclipse/org.eclipse.epp.packages/releases/
+> Select the appropriate version for your system
+2. Install ARM build tools: https://launchpad.net/gcc-arm-embedded/+download
+> Select the 32-bit version for Linux and follow on-site instructions
+3. Proceed normally with cloning repo and adding project to Eclipse
+
