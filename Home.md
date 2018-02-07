@@ -17,6 +17,15 @@ It is not necessary to touch or even understand the vast majority of the code in
 Thus, user-defined programs are mostly written in `/flexsea-projects` and will probably #include ActPack headers.
 
 ## 2. main.c
+Before anything is compiled, preprocessor settings can be adjusted through `.cproject` or within Eclipse:
+>Project
+>>Properties
+>>>C/C++ Build
+>>>>Settings
+>>>>>Cross ARM C Compiler
+>>>>>>Preprocessor
+
+Make sure HW_NOT_BIOMECH is changed to HW_BIOMECH.
 
 Once the repository is compiled into binary and [flashed](https://github.com/mitmedialab/biomech_flexSEA/wiki/Flashing-flexSEA-Manage) onto the flexSEA-Rigid board, the board will initiate at `/src/main.c` each time it powers on. After reading this entire section, you should have a good idea of how flexSEA-Manage operates.
 
@@ -27,7 +36,7 @@ Once the repository is compiled into binary and [flashed](https://github.com/mit
 This header and corresponding .c file contain 10 functions (JF calls them finite state machines (FSMs)) that time share within the main while loop which runs every 100 us. Each FSM is run once every 10 periods for once per millisecond execution. `mainFSM4()` and `mainFSM8()` contain user-written functions which are meant to run once per millisecond.  Additionally, there is a `mainFSM10kHz()` function which runs once per 100 us. This function handles all data unpacking from various ports.
 
 ##### /flexsea-projects/inc/user-mn.h
-This header specifies the active project and its required hardware components. Some projects may have subprojects which generally distinguish how one master will handle multiple slaves. To add your project, first #define it by assigning a unique number not taken by another project, then set it as the ACTIVE_PROJECT. Next, add an #if guard and specify which hardware components are required. Finally, user-mn.c also has `init_user()`, `user_fsm_1()`, and `user_fsm_2()` functions which need to be updated to include the new project. user-mc.c may also require additional #include statements from the appropriate `/flexsea-projects` user-defined folder.
+This header specifies the active project and its required hardware components. Some projects may have subprojects which generally distinguish how one master will handle multiple slaves. To add your project, first #define it by assigning a unique number not taken by another project, then set it as the ACTIVE_PROJECT. Next, add an #if guard and specify which hardware components are required. Finally, user-mn.c also has `init_user()`, `user_fsm_1()`, and `user_fsm_2()` functions which need to be updated to include the new project. `user_fsm_1()` generally contains high level controls while `user_fsm_2()` handles data comms. We will generally leave `user_fsm_2()' untouched to facilitate execute to manage serial transfers. user-mc.c may also require additional #include statements from the appropriate `/flexsea-projects` user-defined folder.
 
 ##### /inc/flexsea_board.h
 Specifies slave buses and number of slaves. The corresponding .c file sets board ID. If you're using multiple Manage boards which need to address each other, it will be necessary to change the ID for each in the .c before compiling and flashing. Ignore all BILATERAL_MASTER and BILATERAL_SLAVE flags. Those are leftover from Dephy's projects.
@@ -58,7 +67,9 @@ Opens SPI port to receive from the board's master.
 ##### init_user()
 Runs user project-specific initialization procedure specified earlier in `/flexsea-projects/inc/user-mn.h`.
 
-## 3. User Projects
+## 3. User Projects (toDo)
+To define or know what's in Offsets (sets of data sent out). ActPack/src/Cmd-ActPack.c
 
-
-
+To output a variable (ie to fprintf) to genVar[10]
+Rigid1.mn.genVar[0] = fsm1State. 
+The rigid1.mn.genVar is defined in flexsea-projects/inc/flexsea_user_structs.h 
