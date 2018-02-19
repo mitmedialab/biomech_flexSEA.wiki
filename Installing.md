@@ -24,8 +24,13 @@ JF's original installation and build instructions can be found [here](https://ww
 > Select the appropriate version for your system
 2. Install ARM build tools: https://launchpad.net/gcc-arm-embedded/+download
 > Select the 32-bit version for Linux and follow on-site instructions
+
 > Alternatively, https://launchpad.net/~team-gcc-arm-embedded/+archive/ubuntu/ppa has instructions to install the toolchain from PPA. Just run the following commands:
-> $ sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa
-> $ sudo apt-get update
-> $ sudo apt-get install gcc-arm-embedded
+
+`$ sudo add-apt-repository ppa:team-gcc-arm-embedded/ppa`
+
+`$ sudo apt-get update`
+
+`$ sudo apt-get install gcc-arm-embedded`
+
 3. Proceed normally with cloning repo and adding project to Eclipse
