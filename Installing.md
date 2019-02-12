@@ -38,7 +38,11 @@ JF's original installation and build instructions can be found [here](https://ww
 ## Dan's Linux Install Instructions *Enables use of latest x64 MCU Eclipse with latest ARM toolchain*
 1. For toolchain install, follow the instructions here: https://gnu-mcu-eclipse.github.io/install/ . This involves installing the nodejs package manager npm, followed by xpm as described in toolchain install. Detailed toolchain installation: https://gnu-mcu-eclipse.github.io/toolchain/arm/install/.
 2. Clone this repo (biomech_flexSEA) project somewhere on your computer. 
-3. Download the latest x64 GNU MCU Eclipse: https://github.com/gnu-mcu-eclipse/org.eclipse.epp.packages/releases/ . Extract the files into a new folder. Open the executable file *eclipse* to run eclipse. Upon opening, create a workspace and set that workspace to default if you don't want to both picking it every time. Click *open workbench* to get to the standard usable Eclipse view. 
+3. Download the latest x64 GNU MCU Eclipse: https://github.com/gnu-mcu-eclipse/org.eclipse.epp.packages/releases/ . Extract the files into a new folder. Open the executable file *eclipse* to run eclipse. This will require Java JRE which can be installed using:
+
+`$ sudo apt-get install openjdk-11-jre`
+
+or current equivalent.  Upon opening, create a workspace and set that workspace to default if you don't want to both picking it every time. Click *open workbench* to get to the standard usable Eclipse view. 
 4. Import the biomech_flexsea project as an existing eclipse project under the *general* tab. 
 5. Make the project by pressing the hammer (debug mode build). 
 6. If you want, you can make an alias or link the eclipse executable to a shortcut. 
