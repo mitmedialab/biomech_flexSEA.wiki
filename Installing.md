@@ -8,7 +8,7 @@ JF's original installation and build instructions can be found [here](https://ww
 3. Install git: https://git-scm.com/downloads
 > Optional: install sublime text for ease of editing: https://www.sublimetext.com/
 >> Optional: install Sourcetree for GUI-based git: https://www.sourcetreeapp.com/
-4. Clone desired repo and branch somewhere onto your pc. See README.md in **public** branch for instructions.
+4. Clone desired repo somewhere onto your pc. Check out the master branch with `git checkout master` using either the terminal or a GUI-based git interface. Check out the submodules with `git submodule update --init`. There are five: flexsea-system, flexsea-projects, flexsea-config, flexsea-dev, and biomech_biomech-config.
 5. Install ARM build tools: https://launchpad.net/gcc-arm-embedded/+download
 > "gcc-arm-none-eabi-5_4-2016q3-20160926-win32.exe" or more current 32-bit version
 >> Run the installer, and save the path for future reference (e.g. C:\Program Files (x86)\GNU Tools ARM Embedded\5.4 2016q3). Do **NOT** add path to environment variables.
